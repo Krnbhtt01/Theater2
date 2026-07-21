@@ -72,15 +72,28 @@ export default function UploaderPage() {
         setUploadSuccess(false);
 
         const response = await fetch(`/theater/upload`, {
-          method: "POST",
-          body: formData,
-        });
+  method: "POST",
+  body: formData,
+});
 
-        const result = await response.json();
+const text = await response.text();
 
-        if (!response.ok) throw new Error(result.message);
+console.log("Status:", response.status);
+console.log("Response:", text);
 
-        setUploadSuccess(true);
+if (!response.ok) {
+  throw new Error(text || "Upload failed");
+}
+
+let result = {};
+
+try {
+  result = JSON.parse(text);
+} catch (e) {
+  console.log("Response is not JSON");
+}
+
+setUploadSuccess(true);
       } catch (err) {
         console.error(err);
         alert("Upload failed: " + err);
