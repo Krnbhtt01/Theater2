@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 import { useStates } from "../services/states";
-import { useVoiceRoom } from "../services/useVoiveRoom";
+
 import { useNotification } from '../services/notifications';
 
 export default function Members() {
@@ -12,7 +12,7 @@ export default function Members() {
     const { addNotification } = useNotification();
     const [firstLoad, setFirstLoad] = useState(true);
 
-    const { unlockAudio } = useVoiceRoom();
+    
 
     useEffect(() => {
         if (members.length > 0) {

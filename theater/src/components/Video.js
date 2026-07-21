@@ -3,7 +3,26 @@ import { useStates } from "../services/states";
 
 export default function Video() {
 
-  const { send, my_details, members, readyMembers, playRequested, setVideo, currentTime, setCurrentTime, syncing, setSyncing, askPermission, setAskPermission, permissionGranted, setPermissionGranted, requestCurrentTime, setRequestCurrentTime, formatTime, theaterData, setTheaterData, host } = useStates();
+  const {
+    send,
+    my_details,
+    members,
+    readyMembers,
+    playRequested,
+    setVideo,
+    currentTime,
+    setCurrentTime,
+    syncing,
+    setSyncing,
+    askPermission,
+    setAskPermission,
+    permissionGranted,
+    setPermissionGranted,
+    requestCurrentTime,
+    setRequestCurrentTime,
+    formatTime,
+    theaterData,
+  } = useStates();
 
   const videoRef = useRef(null);
   const [dragSeeking, setDragSeeking] = useState(false);
@@ -25,10 +44,13 @@ export default function Video() {
     setVideoFile();
   }, [theaterData])
 
-  const fetchingTimeout = setTimeout(() => {
+  useEffect(() => {
+  const timeout = setTimeout(() => {
     setFetchingTime(false);
-    clearTimeout(fetchingTimeout);
-  }, 500)
+  }, 500);
+
+  return () => clearTimeout(timeout);
+}, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -88,7 +110,7 @@ export default function Video() {
       video.removeEventListener("seeked", handleSeeked);
     };
 
-  }, [videoRef, members, readyMembers, syncing, my_details, dragSeeking, fetchingTime])
+  }, [members, readyMembers, syncing, my_details, dragSeeking, fetchingTime])
 
   // send current time for syncing for new users
   useEffect(() => {
