@@ -148,19 +148,19 @@ const Home = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="https://avatars.githubusercontent.com/u/73533578"
+              src="https://avatars.githubusercontent.com/u/134168947?v=4"
               alt="Creator"
               className="w-12 h-12 rounded-full"
             />
             <div>
-              <p className="font-medium">Created by Rahul Verma</p>
+              <p className="font-medium">Created by Karan bhatt</p>
               <a
-                href="https://github.com/SudoRV"
+                href="https://github.com/krnbhtt01"
                 target="_blank"
                 rel="noreferrer"
                 className="text-sm text-neutral-400 hover:underline"
               >
-                github.com/SudoRV
+                github.com/krnbhtt01
               </a>
             </div>
           </div>
